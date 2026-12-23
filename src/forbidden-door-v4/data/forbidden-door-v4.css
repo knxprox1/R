@@ -1,0 +1,36 @@
+/* التنسيقات المساعدة لنشاط الباب المغلق (الخط والطباعة المحلية) */
+.font-display-ar {
+  font-family: "Baloo Bhaijaan 2", "Tajawal", sans-serif;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  [data-proto-overlay],
+  [data-proto-overlay] * {
+    visibility: visible !important;
+  }
+  [data-proto-overlay] {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #1f0a14 !important;
+  }
+  [data-proto-overlay] header,
+  [data-proto-overlay] .proto-no-print {
+    display: none !important;
+  }
+  [data-proto-overlay] .overflow-y-auto {
+    overflow: visible !important;
+    height: auto !important;
+  }
+  [data-proto-overlay] article {
+    break-inside: avoid;
+    background: #ffffff !important;
+    border-color: #d8c2cc !important;
+    box-shadow: none !important;
+  }
+}

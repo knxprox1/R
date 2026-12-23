@@ -1,0 +1,123 @@
+/* Scoped Rose-Silk & True Candlelight Plum Design System for «رحلة الحرير» */
+[data-rose-journey] {
+  --rj-bg: #ffe8f0;
+  --rj-bg-soft: #fff2f6;
+  --rj-surface: #fffafd;
+  --rj-surface-elevated: #ffffff;
+  --rj-surface-tint: #fceef3;
+  --rj-ink: #360d21;
+  --rj-ink-soft: #5e364a;
+  --rj-ink-muted: #704158;
+  --rj-accent: #c41e60;
+  --rj-accent-deep: #9e194d;
+  --rj-accent-ink: #9e194d;
+  --rj-accent-contrast: #fff8fa;
+  --rj-accent-soft: #ffd6e5;
+  --rj-gold: #a96953;
+  --rj-border: rgba(196, 30, 96, 0.22);
+  --rj-border-strong: rgba(158, 25, 77, 0.36);
+  --rj-shadow: 0 18px 42px rgba(148, 22, 74, 0.14);
+  --rj-shadow-soft: 0 8px 22px rgba(196, 30, 96, 0.08);
+  --rj-backdrop: rgba(36, 7, 22, 0.56);
+  --rj-signal-green-bg: #e7f6ee;
+  --rj-signal-green-ink: #165938;
+  --rj-signal-amber-bg: #fff3df;
+  --rj-signal-amber-ink: #7a4609;
+  --rj-signal-red-bg: #fde8ee;
+  --rj-signal-red-ink: #8e183c;
+
+  background-color: var(--rj-bg);
+  background-image:
+    radial-gradient(ellipse 80% 52% at 92% 4%, rgba(232, 62, 132, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 82% 56% at 6% 96%, rgba(240, 96, 152, 0.28) 0%, transparent 64%),
+    radial-gradient(circle at 50% 42%, rgba(255, 248, 251, 0.88) 0%, rgba(255, 218, 232, 0.55) 100%);
+  color: var(--rj-ink);
+  font-family: "Tajawal", system-ui, -apple-system, sans-serif;
+}
+
+/* True semantic rose-plum candlelight mode — no CSS brightness/sepia filter hacks */
+[data-rose-journey][data-candle="true"] {
+  --rj-bg: #220815;
+  --rj-bg-soft: #2c0b1b;
+  --rj-surface: #330f21;
+  --rj-surface-elevated: #3d1428;
+  --rj-surface-tint: #45182e;
+  --rj-ink: #fff0f5;
+  --rj-ink-soft: #f0ccd9;
+  --rj-ink-muted: #d8a9bc;
+  --rj-accent: #e14380;
+  --rj-accent-deep: #b8215c;
+  --rj-accent-ink: #ff9ec3;
+  --rj-accent-contrast: #fff8fa;
+  --rj-accent-soft: #591c38;
+  --rj-gold: #e7b59e;
+  --rj-border: rgba(255, 168, 201, 0.22);
+  --rj-border-strong: rgba(255, 168, 201, 0.42);
+  --rj-shadow: 0 20px 46px rgba(10, 2, 7, 0.55);
+  --rj-shadow-soft: 0 10px 26px rgba(10, 2, 7, 0.36);
+  --rj-backdrop: rgba(10, 2, 6, 0.72);
+  --rj-signal-green-bg: #123626;
+  --rj-signal-green-ink: #a7f0c9;
+  --rj-signal-amber-bg: #402a0d;
+  --rj-signal-amber-ink: #ffd79a;
+  --rj-signal-red-bg: #4a1226;
+  --rj-signal-red-ink: #ffb3c9;
+
+  background-color: var(--rj-bg);
+  background-image:
+    radial-gradient(ellipse 84% 56% at 88% 4%, rgba(214, 40, 108, 0.28) 0%, transparent 64%),
+    radial-gradient(ellipse 82% 58% at 10% 96%, rgba(158, 25, 77, 0.32) 0%, transparent 64%),
+    linear-gradient(180deg, #2a0a1a 0%, #220815 55%, #19050f 100%);
+}
+
+[data-rose-journey] .rj-filigree {
+  background-image: radial-gradient(rgba(196, 30, 96, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-rose-journey][data-candle="true"] .rj-filigree {
+  background-image: radial-gradient(rgba(255, 178, 208, 0.07) 1px, transparent 1px);
+}
+
+[data-rose-journey] .rj-balance {
+  text-wrap: balance;
+}
+
+[data-rose-journey] .rj-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-rose-journey] .rj-arch-frame {
+  border-radius: 999px 999px 24px 24px;
+}
+
+[data-rose-journey] .rj-cut-card {
+  border-radius: 26px 10px 26px 10px;
+}
+
+[data-rose-journey] .rj-cut-tile {
+  border-radius: 18px 8px 18px 8px;
+}
+
+@keyframes rjFadeLift {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-rose-journey] .rj-enter {
+  animation: rjFadeLift 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rose-journey] .rj-enter,
+  [data-rose-journey] .rj-breath-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+}

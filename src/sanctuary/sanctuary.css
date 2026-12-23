@@ -1,0 +1,158 @@
+/* Isolated Rose-Silk Sanctuary Design System — unified with Magazine theme, zero bleed into legacy Forbidden Door */
+[data-sanctuary] {
+  --sc-bg: #ffe8f0;
+  --sc-surface: #fff7fa;
+  --sc-surface-2: #fffdfd;
+  --sc-surface-tint: #fceef3;
+  --sc-surface-glass: rgba(255, 247, 250, 0.92);
+  --sc-hairline: rgba(214, 40, 108, 0.18);
+  --sc-hairline-strong: rgba(214, 40, 108, 0.34);
+  --sc-ink: #360d21;
+  --sc-ink-body: #4c1e34;
+  --sc-ink-muted: #7a465f;
+  --sc-accent: #d6286c;
+  --sc-accent-deep: #9e194d;
+  --sc-accent-glow: rgba(214, 40, 108, 0.18);
+  --sc-safe: #1f7a62;
+  --sc-caution: #a15c17;
+  --sc-stop: #b92859;
+
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  background-color: var(--sc-bg);
+  color: var(--sc-ink-body);
+  letter-spacing: 0.01em;
+}
+
+/* 5-Pillar Luminous Rose Atmospheric Arc */
+[data-sanctuary][data-pillar='home'] {
+  --sc-accent: #d6286c;
+  --sc-accent-glow: rgba(232, 62, 132, 0.22);
+}
+
+[data-sanctuary][data-pillar='liberation'] {
+  --sc-accent: #d6286c;
+  --sc-accent-glow: rgba(214, 40, 108, 0.24);
+}
+
+[data-sanctuary][data-pillar='fantasy'] {
+  --sc-accent: #b92859;
+  --sc-accent-glow: rgba(185, 40, 89, 0.22);
+}
+
+[data-sanctuary][data-pillar='body'] {
+  --sc-accent: #1f7a62;
+  --sc-accent-glow: rgba(31, 122, 98, 0.16);
+}
+
+[data-sanctuary][data-pillar='library'] {
+  --sc-accent: #9e194d;
+  --sc-accent-glow: rgba(158, 25, 77, 0.22);
+}
+
+/* Soft evening dim rose mode */
+[data-sanctuary][data-dim='true'] {
+  filter: brightness(0.86) sepia(0.08) saturate(0.96);
+}
+
+.sc-canvas {
+  background-color: var(--sc-bg);
+  background-image:
+    radial-gradient(ellipse 88% 58% at 90% 4%, var(--sc-accent-glow) 0%, transparent 62%),
+    radial-gradient(ellipse 92% 62% at 8% 95%, rgba(240, 96, 152, 0.24) 0%, transparent 64%),
+    radial-gradient(circle at 50% 44%, rgba(255, 245, 249, 0.94) 0%, rgba(255, 212, 229, 0.56) 100%);
+  transition: background-image 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sc-surface {
+  background-color: var(--sc-surface);
+  border: 1px solid var(--sc-hairline);
+  box-shadow: 0 10px 26px rgba(214, 40, 108, 0.06);
+}
+
+.sc-surface-2 {
+  background-color: var(--sc-surface-2);
+  border: 1px solid var(--sc-hairline);
+  box-shadow: 0 6px 18px rgba(214, 40, 108, 0.05);
+}
+
+.sc-hairline-b {
+  border-bottom: 1px solid var(--sc-hairline);
+}
+
+.sc-hairline-t {
+  border-top: 1px solid var(--sc-hairline);
+}
+
+.sc-font-display {
+  font-family: 'Baloo Bhaijaan 2', 'Tajawal', sans-serif;
+  text-wrap: balance;
+}
+
+.sc-font-latin {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.sc-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.sc-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes scFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sc-enter {
+  animation: scFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes scWaxDrop {
+  from {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sc-wax-stamp {
+  animation: scWaxDrop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes scBreathRing {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(0.76);
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-enter,
+  .sc-wax-stamp {
+    animation: none;
+  }
+}
